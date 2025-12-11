@@ -1,0 +1,12 @@
+FROM fedora:latest
+
+RUN dnf -y update
+
+RUN dnf -y install httpd
+
+
+COPY data /var/www/html/data
+
+CMD ["httpd","-D","FOREGROUND"]
+
+EXPOSE 80
